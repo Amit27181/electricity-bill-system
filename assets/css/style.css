@@ -1,0 +1,619 @@
+/* ============================================
+   STATE ELECTRICITY BOARD — ADMIN PORTAL CSS
+   Professional Government Utility Style
+   ============================================ */
+
+:root {
+    --gov-navy: #0a2342;
+    --gov-blue: #1a4480;
+    --gov-accent: #e8a900;
+    --gov-orange: #d04e00;
+    --gov-green: #2e7d32;
+    --gov-red: #c62828;
+    --gov-light: #f0f4f8;
+    --gov-border: #c8d4e0;
+    --gov-text: #1a2332;
+    --gov-muted: #5a6a7a;
+    --gov-white: #ffffff;
+    --sidebar-w: 0px;
+    --topbar-h: 64px;
+    --navbar-h: 56px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #eef2f7;
+    color: var(--gov-text);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ── GOV TOPBAR ── */
+.gov-topbar {
+    background: var(--gov-navy);
+    color: white;
+    padding: 10px 20px;
+    border-bottom: 3px solid var(--gov-accent);
+}
+.gov-emblem {
+    font-size: 28px;
+    background: var(--gov-accent);
+    color: var(--gov-navy);
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+}
+.gov-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gov-accent);
+}
+.gov-subtitle {
+    font-size: 11px;
+    color: #aabbd0;
+    letter-spacing: 0.5px;
+}
+.gov-date-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #ccdaee;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── NAVBAR ── */
+.seb-navbar {
+    background: var(--gov-blue);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.seb-navbar .navbar-brand {
+    color: white !important;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.seb-navbar .nav-link {
+    color: rgba(255,255,255,0.8) !important;
+    font-weight: 500;
+    padding: 16px 14px !important;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+.seb-navbar .nav-link:hover,
+.seb-navbar .nav-link.active {
+    color: white !important;
+    border-bottom-color: var(--gov-accent);
+    background: rgba(255,255,255,0.06);
+}
+.seb-navbar .nav-link i { margin-right: 5px; }
+.admin-badge {
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 6px 14px !important;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.seb-dropdown {
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.seb-dropdown .dropdown-item {
+    font-size: 13px;
+    padding: 8px 16px;
+    color: var(--gov-text);
+    transition: background 0.15s;
+}
+.seb-dropdown .dropdown-item:hover { background: var(--gov-light); }
+
+/* ── MAIN WRAPPER ── */
+.main-wrapper { min-height: calc(100vh - 120px - 42px); }
+
+/* ── FLASH ALERT ── */
+.seb-alert {
+    border-radius: 4px;
+    font-size: 13px;
+    border-left: 4px solid currentColor;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+    background: white;
+    border: 1px solid var(--gov-border);
+    border-left: 4px solid var(--gov-blue);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.page-header h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--gov-navy);
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+.page-header .breadcrumb {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* ── CARDS ── */
+.seb-card {
+    background: white;
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+.seb-card-header {
+    background: var(--gov-navy);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 4px 4px 0 0;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.seb-card-body { padding: 20px; }
+
+/* ── STAT CARDS (DASHBOARD) ── */
+.stat-card {
+    background: white;
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.stat-card-inner {
+    display: flex;
+    align-items: stretch;
+}
+.stat-icon-box {
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    flex-shrink: 0;
+}
+.stat-body {
+    padding: 16px 18px;
+    flex: 1;
+}
+.stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gov-muted);
+    font-weight: 600;
+}
+.stat-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gov-navy);
+    line-height: 1.2;
+}
+.stat-sub { font-size: 11px; color: var(--gov-muted); }
+
+/* ── TABLE ── */
+.seb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.seb-table thead tr {
+    background: var(--gov-navy);
+    color: white;
+}
+.seb-table thead th {
+    padding: 11px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border: none;
+    white-space: nowrap;
+}
+.seb-table tbody tr {
+    border-bottom: 1px solid #e8edf2;
+    transition: background 0.15s;
+}
+.seb-table tbody tr:hover { background: #f5f8fc; }
+.seb-table tbody td {
+    padding: 10px 14px;
+    vertical-align: middle;
+    color: var(--gov-text);
+}
+.seb-table tbody tr:nth-child(even) { background: #fafbfd; }
+.seb-table tbody tr:nth-child(even):hover { background: #f5f8fc; }
+
+/* ── BADGES ── */
+.badge-domestic { background: #e3f2fd; color: #1565c0; }
+.badge-commercial { background: #fff3e0; color: #e65100; }
+.badge-industrial { background: #f3e5f5; color: #6a1b9a; }
+.badge-agricultural { background: #e8f5e9; color: #2e7d32; }
+.seb-badge {
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ── FORMS ── */
+.seb-form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gov-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+.seb-form-control {
+    border: 1px solid var(--gov-border);
+    border-radius: 3px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--gov-text);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+.seb-form-control:focus {
+    border-color: var(--gov-blue);
+    box-shadow: 0 0 0 3px rgba(26,68,128,0.12);
+    outline: none;
+}
+.seb-form-select {
+    border: 1px solid var(--gov-border);
+    border-radius: 3px;
+    padding: 9px 12px;
+    font-size: 13px;
+    width: 100%;
+    background: white;
+    color: var(--gov-text);
+    cursor: pointer;
+}
+.seb-form-select:focus {
+    border-color: var(--gov-blue);
+    box-shadow: 0 0 0 3px rgba(26,68,128,0.12);
+    outline: none;
+}
+
+/* ── BUTTONS ── */
+.btn-seb-primary {
+    background: var(--gov-blue);
+    color: white;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-seb-primary:hover { background: var(--gov-navy); color: white; }
+.btn-seb-success {
+    background: var(--gov-green);
+    color: white;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-seb-success:hover { background: #1b5e20; color: white; }
+.btn-seb-danger {
+    background: var(--gov-red);
+    color: white;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-seb-danger:hover { background: #8e0000; color: white; }
+.btn-seb-outline {
+    background: transparent;
+    color: var(--gov-blue);
+    border: 1px solid var(--gov-blue);
+    padding: 8px 20px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-seb-outline:hover { background: var(--gov-blue); color: white; }
+.btn-sm-act {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.btn-sm-act:hover { opacity: 0.85; }
+.btn-view   { background: #e3f2fd; color: #1565c0; }
+.btn-edit   { background: #fff8e1; color: #f57f17; }
+.btn-delete { background: #ffebee; color: #c62828; }
+.btn-bill   { background: #e8f5e9; color: #2e7d32; }
+.btn-print  { background: #f3e5f5; color: #6a1b9a; }
+.btn-email  { background: #fff3e0; color: #e65100; }
+
+/* ── METER BOX ── */
+.meter-display {
+    background: #0a2342;
+    color: #00ff88;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 32px;
+    font-weight: 500;
+    padding: 16px 24px;
+    border-radius: 6px;
+    text-align: center;
+    letter-spacing: 6px;
+    border: 2px solid #1a4480;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* ── CALCULATION PANEL ── */
+.calc-panel {
+    background: #f8f9fa;
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    padding: 18px;
+}
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #d0dae5;
+    font-size: 13px;
+}
+.calc-row:last-child { border-bottom: none; }
+.calc-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--gov-navy);
+    border-top: 2px solid var(--gov-navy);
+    margin-top: 8px;
+}
+
+/* ── FOOTER ── */
+.seb-footer {
+    background: var(--gov-navy);
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    padding: 10px 20px;
+    border-top: 2px solid var(--gov-accent);
+}
+
+/* ── LOGIN PAGE ── */
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a2342 0%, #1a4480 50%, #0d47a1 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.login-page::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 80px
+    );
+}
+.login-box {
+    background: white;
+    border-radius: 6px;
+    width: 420px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 1;
+}
+.login-header {
+    background: var(--gov-navy);
+    color: white;
+    text-align: center;
+    padding: 28px 30px 24px;
+    border-bottom: 4px solid var(--gov-accent);
+}
+.login-emblem {
+    font-size: 42px;
+    background: var(--gov-accent);
+    color: var(--gov-navy);
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-weight: 700;
+}
+.login-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gov-accent);
+}
+.login-sub { font-size: 12px; color: #9bbde0; margin-top: 4px; letter-spacing: 0.5px; }
+.login-body { padding: 30px; }
+.login-footer-bar {
+    background: #f0f4f8;
+    text-align: center;
+    padding: 12px;
+    font-size: 11px;
+    color: var(--gov-muted);
+    border-top: 1px solid var(--gov-border);
+}
+.login-input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+.login-input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gov-muted);
+    font-size: 16px;
+    z-index: 1;
+}
+.login-input {
+    width: 100%;
+    padding: 11px 12px 11px 38px;
+    border: 1.5px solid var(--gov-border);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--gov-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.login-input:focus {
+    border-color: var(--gov-blue);
+    box-shadow: 0 0 0 3px rgba(26,68,128,0.1);
+    outline: none;
+}
+.login-btn {
+    width: 100%;
+    background: var(--gov-blue);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 6px;
+}
+.login-btn:hover { background: var(--gov-navy); }
+
+/* ── PRINT BILL STYLES ── */
+@media print {
+    .seb-navbar, .gov-topbar, .seb-footer, .no-print { display: none !important; }
+    .print-bill { max-width: 100%; margin: 0; padding: 0; }
+}
+
+/* ── BILL RECEIPT PREVIEW ── */
+.bill-receipt {
+    background: white;
+    border: 1px solid #ccc;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #000;
+}
+.bill-receipt-header {
+    background: #0a2342;
+    color: white;
+    text-align: center;
+    padding: 16px;
+}
+.bill-receipt-title {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #e8a900;
+}
+.bill-receipt-sub { font-size: 11px; letter-spacing: 1px; color: #aabbd0; }
+.bill-deco-bar {
+    height: 6px;
+    background: repeating-linear-gradient(90deg, #e8a900 0px, #e8a900 20px, #0a2342 20px, #0a2342 40px);
+}
+.bill-section { padding: 12px 18px; border-bottom: 1px dashed #ccc; }
+.bill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bill-field { margin-bottom: 6px; }
+.bill-field-label { font-size: 10px; font-weight: bold; letter-spacing: 0.5px; color: #555; text-transform: uppercase; }
+.bill-field-value { font-size: 13px; color: #000; font-weight: 600; }
+.bill-charge-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dotted #ddd;
+}
+.bill-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    border-top: 3px double #000;
+}
+.bill-watermark {
+    text-align: center;
+    font-size: 10px;
+    color: #888;
+    padding: 10px;
+    font-style: italic;
+}
+.slab-info {
+    background: #f0f4f8;
+    border: 1px solid #c8d4e0;
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gov-title { font-size: 14px; letter-spacing: 1px; }
+    .stat-value { font-size: 22px; }
+    .login-box { width: 95%; margin: 10px; }
+}
