@@ -1,8 +1,10 @@
 <?php
 // generate_bill.php
-require_once 'config.php';
-require_once 'db_connect.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/db_connect.php';
+
 requireLogin();
+
 
 $pageTitle = 'Generate Bill';
 
